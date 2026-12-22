@@ -22,13 +22,14 @@
 - `POST /api/chat/feedback` supports thumbs-up/down feedback and purges the corresponding Redis query cache entry on negative feedback.
 - Chat history is lazy-paginated (`limit=10`).
 
-## Evaluation Benchmarks (from `README.md`)
+## Evaluation Benchmarks (from `BENCHMARK_REPORT.md` & `README.md`)
 
 | Benchmark / Workload | Metric | Observed Result |
 | --- | --- | --- |
-| 42-question FinanceBench / TAT-QA / DocVQA | Recall@5 | `0.929` |
-| 42-question FinanceBench / TAT-QA / DocVQA | MRR | `0.911` |
-| 42-question FinanceBench / TAT-QA / DocVQA | Numeric / LLM-Judge | `54.8%` |
-| 42-question FinanceBench / TAT-QA / DocVQA | Grounding Pass Rate | `81.0%` |
-| 42-question FinanceBench / TAT-QA / DocVQA | Latency (p50 / p95) | `4217 ms` / `6782 ms` |
+| 42-question FinanceBench / TAT-QA / DocVQA | Hybrid+Rerank Recall@5 | `0.952` |
+| 42-question FinanceBench / TAT-QA / DocVQA | Hybrid+Rerank MRR | `0.935` |
+| 42-question FinanceBench / TAT-QA / DocVQA | Numeric / Span Match | `59.5%` |
+| 42-question FinanceBench / TAT-QA / DocVQA | LLM-Judge Correct | `73.8%` |
+| 42-question FinanceBench / TAT-QA / DocVQA | Grounding Pass Rate | `83.3%` |
+| 42-question FinanceBench / TAT-QA / DocVQA | Latency (p50 / p95) | `3294 ms` / `10562 ms` |
 | Locust (`POST /api/chat/stream`) | Median / p95 Latency | `960 ms` / `2700 ms` |
